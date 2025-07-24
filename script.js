@@ -1,5 +1,10 @@
 const textContainer = document.getElementById('text-container');
 const startBtn = document.getElementById('start-btn');
+const progressBar = document.getElementById('progress-bar');
+
+console.log(textContainer)
+console.log(textContainer.innerHTML)
+console.log(startBtn)
 
 const textToType = 'Привет, мир!';
 let currentIndex = 0;
@@ -23,7 +28,10 @@ const renderText = () => {
 
 startBtn.addEventListener('click', () => {
     currentIndex = 0;
+    updateProgress()
     renderText();
+    // Сбрасываем фокус с кнопки, чтобы дальнейшие нажатия (включая пробел) её не активировали
+    startBtn.blur();
     // нечего фокусировать — просто начинаем слушать document
 });
 
@@ -38,6 +46,9 @@ document.addEventListener('keydown', (event) => {
     const expectedChar = spans[currentIndex].textContent;
     // Введённый символ (event.key вернёт строку длины 1 или имена клавиш типа 'Shift')
     const pressedKey = event.key;
+
+    // Если ключ «не символ» (например, "Shift", "Control", "ArrowLeft" и т.п.) — выходим
+    if (pressedKey.length !== 1) return;
 
     // Сравнение: возможно, нужно проверить регистр?
     if (pressedKey === expectedChar) {
@@ -54,6 +65,10 @@ document.addEventListener('keydown', (event) => {
 
     // Если ввели правильно — продвигаем индекс
     currentIndex++;
+
+    // правильно ввели → продвинули currentIndex, подсветили новый
+    updateProgress();
+
     // Если ещё есть символы — помечаем новый текущий
     if (currentIndex < spans.length) {
         spans[currentIndex].classList.add('current');
@@ -63,3 +78,10 @@ document.addEventListener('keydown', (event) => {
         alert('Урок окончен!');
     }
 });
+
+
+const updateProgress = () => {
+  const total = textToType.length;
+  const percent = (currentIndex / total) * 100;
+  progressBar.style.width = `${percent}%`;
+}
