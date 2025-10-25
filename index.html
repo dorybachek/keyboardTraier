@@ -1,25 +1,100 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="styles.css">
-        <title>Typing Trainer Mini</title>
-    </head>
-    <body>
-        <header>
-            <h1>Mini Typing Trainer</h1>
-        </header>
-        <main>
-            <div id="progress-container">
-                <div id="progress-bar"></div>
-            </div>
-            <div id="text-container"></div>
-            <button id="start-btn">Начать</button>
-        </main>
-        <footer>
-            <!-- позже здесь будет подсказка -->
-        </footer>
-        <script src="script.js"></script>
-    </body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Typing Trainer Mini</title>
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="./favicon/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./favicon/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="./favicon/favicon-16x16.png"
+    />
+    <link rel="manifest" href="./favicon/site.webmanifest" />
+  </head>
+  <body>
+    <!-- <nav>
+      <a href="./index.html">
+        <img
+          src="./img/assets_task_01k1ga42tnf7rs8kgmb9f8397y_1753967989_img_1.webp"
+          alt="LOGO"
+        />
+      </a>
+      <a href="./zxc.html">
+        <img src="./img/pngwing.com.png" alt="STATISTIC" />
+      </a>
+    </nav> -->
+    <header>
+      <div class="top-controls">
+        <div class="lang-control">
+          <!-- <h1>Mini Typing Trainer</h1> -->
+          <label for="lang-select" class="lang-label">Lang:</label>
+          <select id="lang-select" class="lang-select">
+            <option value="En">English</option>
+            <option value="Ru">Русский</option>
+          </select>
+        </div>
+        <div id="progress-container">
+          <div id="progress-bar"></div>
+        </div>
+        <label>
+          <input type="checkbox" id="no-correction-toggle" />
+          Запретить исправления
+        </label>
+      </div>
+      <div class="text-options">
+        <!-- режим урока -->
+        <label
+          ><input type="radio" name="mode" value="very_short" />Very
+          Short</label
+        >
+        <label><input type="radio" name="mode" value="short" />Short</label>
+        <label
+          ><input
+            type="radio"
+            name="mode"
+            value="medium"
+            checked
+          />Medium</label
+        >
+        <label><input type="radio" name="mode" value="large" />Long</label>
+        <label
+          ><input type="radio" name="mode" value="very_large" />Very Long</label
+        >
+        <label><input type="radio" name="mode" value="custom" />Custom</label>
+        <!-- при режиме custom показывать textarea -->
+        <div class="custom-div">
+          <textarea
+            id="custom-text"
+            class="hidden"
+            placeholder="Вставьте свой текст"
+          ></textarea>
+          <button id="submit-custom" class="hidden">Submit</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div id="text-container"></div>
+      <!-- <button id="start-btn">Начать</button> -->
+      <div id="keyboard"></div>
+    </main>
+    <footer>
+      <div id="lesson-end" class="hidden">
+        <p id="stats"></p>
+      </div>
+    </footer>
+    <script type="module" src="script.js"></script>
+  </body>
 </html>
